@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lembar Argumentasi — Evaluator SIKN/JIKN 2025</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+  :root{
+    --paper:#F4EEDF; --card:#FBF8EF; --ink:#241F19; --ink-soft:#5B5140;
+    --navy:#1E2A44; --brass:#AD8836; --brass-soft:#D9C287; --stamp:#9B3B32;
+    --sage:#4F6647; --line:#DCCEA4; --white:#FFFDF6; --r:3px;
+  }
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:'IBM Plex Sans', sans-serif; line-height:1.65; font-size:16px;
+    background-image: radial-gradient(rgba(36,31,25,0.05) 1px, transparent 1px);
+    background-size:20px 20px;
+  }
+  h1,h2,h3{ font-family:'Fraunces', serif; margin:0; color:var(--navy); }
+  .eyebrow{ font-family:'IBM Plex Mono'; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--stamp); font-weight:600; }
+
+  .rail{ position:fixed; left:0; top:0; bottom:0; width:60px; background:var(--navy); display:flex; flex-direction:column; align-items:center; padding:24px 0; gap:5px; z-index:50; }
+  .rail-mark{ width:28px;height:28px;border:1.5px dashed var(--brass-soft);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono';font-size:12px;color:var(--brass-soft);margin-bottom:16px;flex-shrink:0; }
+  .rail-tab{ position:relative; width:36px;height:32px;display:flex;align-items:center;justify-content:center; font-family:'IBM Plex Mono'; font-size:12px; font-weight:600; color:var(--paper); background:rgba(255,255,255,.06); border-left:3px solid transparent; text-decoration:none; transition:background .2s; }
+  .rail-tab:hover{ background:rgba(255,255,255,.15); }
+  .rail-tab.is-active{ background:var(--paper); color:var(--navy); border-left-color:var(--stamp); }
+  .rail-tab::after{ content:attr(data-label); position:absolute; left:calc(100% + 10px); top:50%; transform:translate(-6px,-50%); background:var(--ink); color:var(--paper); padding:5px 10px; border-radius:3px; font-size:11px; white-space:nowrap; opacity:0; pointer-events:none; transition:opacity .18s, transform .18s; }
+  .rail-tab:hover::after{ opacity:1; transform:translate(0,-50%); }
+  @media (max-width:899px){ .rail{ display:none; } }
+
+  .page{ margin-left:60px; } @media (max-width:899px){ .page{ margin-left:0; } }
+  .wrap{ max-width:800px; margin:0 auto; padding:0 26px 70px; }
+
+  header.top{ padding:52px 0 28px; }
+  header.top h1{ font-size:clamp(24px,3.6vw,34px); font-weight:700; line-height:1.22; max-width:20ch; margin-top:12px; }
+  header.top .sub{ font-family:'Fraunces'; font-style:italic; color:var(--ink-soft); font-size:16px; margin-top:10px; max-width:52ch; }
+
+  .banner{ display:flex; border-radius:var(--r); overflow:hidden; margin:26px 0; border:1px solid var(--line); }
+  .banner div{ flex:1; padding:16px 18px; }
+  .banner .y2025{ background:var(--navy); color:var(--paper); }
+  .banner .y2026{ background:var(--brass); color:var(--white); }
+  .banner .yr{ font-family:'IBM Plex Mono'; font-size:11px; letter-spacing:.1em; opacity:.85; }
+  .banner .lb{ font-family:'Fraunces'; font-weight:600; font-size:17px; margin-top:3px; }
+
+  .pitch{ background:var(--card); border:1px solid var(--brass-soft); border-left:4px solid var(--brass); border-radius:var(--r); padding:22px 24px; margin:8px 0 30px; }
+  .pitch .eyebrow{ color:var(--brass); }
+  .pitch p{ font-size:15px; color:var(--ink); margin:12px 0 0; font-family:'Fraunces'; font-style:italic; line-height:1.65; }
+
+  .group{ margin:38px 0; scroll-margin-top:20px; }
+  .group-head{ display:flex; align-items:baseline; gap:12px; margin-bottom:14px; }
+  .group-num{ font-family:'IBM Plex Mono'; font-weight:600; font-size:13px; color:var(--white); background:var(--navy); border-radius:2px; padding:3px 9px; flex-shrink:0; }
+  .group h2{ font-size:20px; font-weight:600; }
+
+  details{ background:var(--card); border:1px solid var(--line); border-radius:var(--r); margin-bottom:10px; overflow:hidden; }
+  summary{
+    list-style:none; cursor:pointer; padding:14px 44px 14px 18px; position:relative;
+    font-weight:500; font-size:15px; color:var(--ink);
+  }
+  summary::-webkit-details-marker{ display:none; }
+  summary::after{
+    content:"+"; position:absolute; right:16px; top:50%; transform:translateY(-50%);
+    font-family:'IBM Plex Mono'; font-size:18px; color:var(--brass); transition:transform .2s;
+  }
+  details[open] summary::after{ transform:translateY(-50%) rotate(45deg); }
+  details[open] summary{ border-bottom:1px solid var(--line); background:rgba(173,136,54,0.06); }
+  .badge{ display:inline-block; font-family:'IBM Plex Mono'; font-size:10px; letter-spacing:.05em; text-transform:uppercase; padding:2px 8px; border-radius:2px; margin-left:10px; vertical-align:middle; }
+  .badge.strong{ background:var(--sage); color:#fff; }
+  .badge.avoid{ background:var(--stamp); color:#fff; }
+  .acc-body{ padding:16px 18px 20px; font-size:14.5px; color:var(--ink-soft); }
+  .acc-body ul, .acc-body ol{ margin:8px 0; padding-left:20px; }
+  .acc-body li{ margin:4px 0; }
+  .acc-body p{ margin:8px 0; }
+  .quote{
+    background:var(--white); border:1px solid var(--line); border-left:3px solid var(--stamp);
+    border-radius:2px; padding:14px 16px; margin:12px 0; font-family:'Fraunces'; font-style:italic;
+    color:var(--ink); font-size:14.5px; line-height:1.6;
+  }
+  .tip{ font-size:13px; color:var(--brass); margin-top:10px; display:flex; gap:6px; }
+  .tip b{ flex-shrink:0; }
+  .note{ font-size:12.5px; color:var(--ink-soft); opacity:.85; margin-top:8px; font-family:'IBM Plex Mono'; }
+
+  .closing{ background:var(--navy); color:var(--paper); border-radius:var(--r); padding:26px 26px 28px; margin-top:36px; }
+  .closing .eyebrow{ color:var(--brass-soft); }
+  .closing p{ color:#D6DCE8; margin-top:10px; font-size:14.5px; max-width:64ch; }
+  .closing p b{ color:#fff; }
+
+  footer{ padding:40px 0 10px; border-top:1px solid var(--line); margin-top:30px; font-size:12.5px; color:var(--ink-soft); }
+
+  @media print{
+    .rail{ display:none; } .page{ margin-left:0; } body{ background:#fff; background-image:none; }
+    details:not([open]) > *:not(summary){ display:block !important; }
+    summary::after{ display:none; }
+  }
+</style>
+</head>
+<body>
+
+  <nav class="rail" aria-label="Navigasi kelompok pertanyaan">
+    <div class="rail-mark">?</div>
+    <a class="rail-tab" href="#pitch" data-label="Intisari 1 Menit">P</a>
+    <a class="rail-tab" href="#g1" data-label="Kenapa Capaian Rendah">1</a>
+    <a class="rail-tab" href="#g2" data-label="2025 Bukan Kosong Kegiatan">2</a>
+    <a class="rail-tab" href="#g3" data-label="Bukan Berarti Kinerja Buruk">3</a>
+    <a class="rail-tab" href="#g4" data-label="Bukti Perbaikan 2026">4</a>
+    <a class="rail-tab" href="#g5" data-label="Strategi &amp; Penutup">5</a>
+  </nav>
+
+  <div class="page">
+    <div class="wrap">
+
+      <header class="top">
+        <span class="eyebrow">Lembar Rujukan Cepat</span>
+        <h1>Argumentasi untuk Evaluator — Capaian SIKN/JIKN 2025</h1>
+        <div class="sub">Disusun dari bank jawaban yang sudah ada, dikelompokkan per jenis pertanyaan supaya cepat dicari saat dibutuhkan.</div>
+
+        <div class="banner">
+          <div class="y2025"><div class="yr">2025</div><div class="lb">Transisi &amp; Penataan</div></div>
+          <div class="y2026"><div class="yr">2026</div><div class="lb">Percepatan &amp; Pemanfaatan</div></div>
+        </div>
+      </header>
+
+      <section class="pitch" id="pitch">
+        <span class="eyebrow">Kalau hanya diberi waktu 1 menit</span>
+        <p>
+          "Untuk SIKN/JIKN, capaian IKK tahun 2025 memang masih 4,03%. Namun konteksnya perlu kami jelaskan.
+          Kegiatan SIKN/JIKN pada 2025 baru berjalan aktif pada semester II, setelah akses pada sistem versi
+          terbaru tersedia pada akhir 2024. Selain itu, terdapat sebagian kecil data dari sistem sebelumnya
+          yang belum termigrasi ke sistem baru, diperkirakan sekitar 10 arsip. Jadi faktor rendahnya capaian
+          bukan hanya migrasi data, tetapi juga waktu efektif pelaksanaan yang relatif singkat.<br><br>
+          Namun kondisi tersebut sudah kami tindak lanjuti. Pada 2026 kegiatan sudah berjalan lebih aktif. Kami
+          telah mengunggah lebih dari 200 foto khazanah arsip dan tidak berhenti pada pengunggahan, tetapi juga
+          sudah melakukan pameran virtual sebagai bentuk pemanfaatan arsip. Jadi kami melihat 2025 sebagai fase
+          awal penataan dan transisi, sedangkan 2026 sudah masuk pada fase percepatan pengunggahan dan
+          pemanfaatan khazanah arsip."
+        </p>
+      </section>
+
+      <!-- GROUP 1 -->
+      <section class="group" id="g1">
+        <div class="group-head"><span class="group-num">1</span><h2>Kenapa Capaiannya Rendah?</h2></div>
+
+        <details>
+          <summary>Kenapa capaian SIKN/JIKN hanya 4,03%?</summary>
+          <div class="acc-body">
+            <ul>
+              <li>Capaian 2025 tercatat <b>4,03%</b> — 11 berkas dari 273 berkas.</li>
+              <li>Kegiatan SIKN/JIKN pada 2025 baru mulai dilaksanakan secara aktif pada <b>semester II</b>.</li>
+              <li>Sebagian data arsip dari sistem SIKN/JIKN sebelumnya <b>belum termigrasi</b> ke sistem baru.</li>
+              <li>Jumlah yang belum termigrasi relatif terbatas, sekitar <b>10 arsip</b> — jadi tidak tepat kalau seluruh rendahnya capaian ditimpakan ke migrasi.</li>
+            </ul>
+            <p>Dua faktor utama: waktu efektif pelaksanaan yang baru dimulai semester II, dan sebagian data historis yang belum termigrasi.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>Apakah masalahnya karena migrasi dari sistem lama? <span class="badge avoid">Hati-hati</span></summary>
+          <div class="acc-body">
+            <div class="quote">"Sebagian, tetapi bukan seluruhnya."</div>
+            <ul>
+              <li>Sebagian data pada sistem sebelumnya memang belum termigrasi ke sistem terbaru.</li>
+              <li>Berdasarkan pengecekan, jumlahnya diperkirakan sekitar 10 arsip.</li>
+              <li>Migrasi data adalah salah satu faktor, bukan satu-satunya penyebab capaian 4,03%.</li>
+              <li>Faktor lain yang lebih besar: waktu pelaksanaan efektif 2025 yang baru dimulai semester II.</li>
+            </ul>
+            <div class="tip"><b>Hindari:</b> mengatakan "capaian rendah karena data belum dimigrasikan" — evaluator bisa langsung bertanya balik, "kalau cuma 10 arsip, masa pengaruhnya sebesar itu?"</div>
+          </div>
+        </details>
+
+        <details>
+          <summary>Apa penyebab utama rendahnya capaian, urut dari yang paling berpengaruh?</summary>
+          <div class="acc-body">
+            <ol>
+              <li><b>Waktu efektif pelaksanaan</b> — SIKN/JIKN baru aktif semester II 2025, periode pelaksanaan relatif singkat.</li>
+              <li><b>Transisi sistem</b> — penyesuaian ke versi SIKN/JIKN terbaru, termasuk penyiapan dan penyesuaian data.</li>
+              <li><b>Data historis belum seluruhnya termigrasi</b> — sebagian kecil (~10 arsip) dari sistem lama.</li>
+              <li><b>Proses verifikasi &amp; penyiapan data</b> — pengunggahan perlu memastikan arsip dan informasi pendukungnya siap tampil, bukan sekadar upload file.</li>
+              <li><b>Pengukuran berbasis data tercatat</b> — IKK mengukur data yang sudah masuk/terbaca, jadi pekerjaan yang belum masuk tidak otomatis menaikkan angka.</li>
+            </ol>
+          </div>
+        </details>
+      </section>
+
+      <!-- GROUP 2 -->
+      <section class="group" id="g2">
+        <div class="group-head"><span class="group-num">2</span><h2>2025 Bukan Berarti Kosong Kegiatan</h2></div>
+
+        <details>
+          <summary>Apakah berarti 2025 tidak ada kegiatan SIKN/JIKN sama sekali?</summary>
+          <div class="acc-body">
+            <p><b>Tidak.</b> Kegiatan tetap dilaksanakan pada 2025, mulai aktif pada semester II.</p>
+            <ul>
+              <li>Tahap awal: penyesuaian akun/sistem versi terbaru, penyiapan data, verifikasi, pengunggahan.</li>
+              <li>2025 lebih tepat dipandang sebagai <b>fase awal implementasi dan penataan</b>, bukan satu tahun penuh kegiatan pengunggahan.</li>
+              <li>Dokumen IKK mencatat 11 berkas sudah masuk ke SIKN/JIKN.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details>
+          <summary>Kenapa baru mulai aktif di semester II?</summary>
+          <div class="acc-body">
+            <div class="quote">"Pada tahun 2025 pelaksanaan kegiatan SIKN/JIKN baru dapat berjalan secara aktif pada semester II. Sebelumnya terdapat proses penyesuaian terhadap penggunaan sistem dan akses pada SIKN/JIKN versi terbaru. Karena itu, waktu efektif untuk pelaksanaan pengunggahan pada tahun 2025 relatif terbatas."</div>
+            <p>Kalau ditanya soal akun secara spesifik:</p>
+            <div class="quote">"Akses akun pada SIKN/JIKN versi terbaru baru tersedia pada akhir 2024, sehingga pada 2025 masih merupakan tahap awal pemanfaatan sistem tersebut."</div>
+            <div class="note">Catatan: bagian "akun tersedia akhir 2024" ini informasi internal Anda, bukan dari dokumen IKK — pastikan siap kalau ditanya sumbernya.</div>
+          </div>
+        </details>
+
+        <details>
+          <summary>Apa yang sudah dilakukan terhadap kendala migrasi?</summary>
+          <div class="acc-body">
+            <p>Dokumen IKK menyebut Diskarpus telah melakukan koordinasi dan konsultasi terkait hal ini. Rinciannya:</p>
+            <ul>
+              <li>Identifikasi data lama yang belum termigrasi</li>
+              <li>Koordinasi/konsultasi dengan pihak terkait</li>
+              <li>Pengecekan kembali terhadap khazanah arsip</li>
+              <li>Memastikan data yang tersedia dapat diproses pada sistem terbaru</li>
+              <li>Melanjutkan pengunggahan pada sistem yang digunakan saat ini</li>
+            </ul>
+          </div>
+        </details>
+      </section>
+
+      <!-- GROUP 3 -->
+      <section class="group" id="g3">
+        <div class="group-head"><span class="group-num">3</span><h2>Bukan Berarti Kinerja Buruk</h2></div>
+
+        <details>
+          <summary>Apakah 4,03% berarti kinerja SIKN/JIKN Kota Depok buruk?</summary>
+          <div class="acc-body">
+            <div class="quote">"Angka 4,03% menunjukkan bahwa capaian indikator pada tahun 2025 masih rendah dan memang menjadi area yang perlu ditingkatkan. Namun, angka tersebut perlu dibaca bersama dengan konteks waktu pelaksanaan yang baru aktif pada semester II serta adanya sebagian data historis yang belum termigrasi. Oleh karena itu, kami menjadikan capaian tersebut sebagai baseline untuk melakukan percepatan pada tahun berikutnya."</div>
+            <div class="tip"><b>Jangan:</b> mengatakan 4,03% itu bagus. Lebih profesional mengakui: "Capaian masih rendah, tetapi sudah dilakukan tindak lanjut dan terdapat perkembangan yang signifikan setelah periode pengukuran."</div>
+          </div>
+        </details>
+
+        <details>
+          <summary>Berarti target 2025 tidak tercapai?</summary>
+          <div class="acc-body">
+            <p><b>Jangan menghindar — jawab langsung:</b></p>
+            <div class="quote">"Betul, berdasarkan pengukuran IKK, target indikator SIKN/JIKN tahun 2025 belum tercapai dan capaiannya sebesar 4,03%. Namun, hasil evaluasi menunjukkan terdapat faktor waktu pelaksanaan yang baru aktif pada semester II, proses transisi sistem, serta sebagian data historis yang belum termigrasi. Kondisi tersebut kemudian menjadi dasar untuk melakukan percepatan pada tahun 2026."</div>
+          </div>
+        </details>
+      </section>
+
+      <!-- GROUP 4 -->
+      <section class="group" id="g4">
+        <div class="group-head"><span class="group-num">4</span><h2>Bukti Perbaikan: 2026</h2></div>
+
+        <details>
+          <summary>Apa bukti bahwa setelah 2025 ada perbaikan? <span class="badge strong">Kartu terkuat</span></summary>
+          <div class="acc-body">
+            <ul>
+              <li>2026: kegiatan SIKN/JIKN dilakukan lebih aktif dan terarah.</li>
+              <li>Sudah diunggah <b>lebih dari 200 foto</b> khazanah arsip.</li>
+              <li>Tidak berhenti di unggahan — sudah ada <b>pemanfaatan arsip melalui pameran virtual</b>.</li>
+              <li>Kegiatan bergerak dari sekadar penyiapan/pengunggahan menuju pemanfaatan khazanah arsip secara publik.</li>
+            </ul>
+            <div class="quote">"Perkembangan tahun 2026 menunjukkan adanya percepatan. Jika pada 2025 masih berada pada tahap awal implementasi dan penataan, pada 2026 kegiatan sudah berkembang menjadi pengunggahan dalam jumlah lebih besar sekaligus pemanfaatan arsip melalui pameran virtual."</div>
+          </div>
+        </details>
+
+        <details>
+          <summary>Apa hubungan pameran virtual dengan SIKN/JIKN?</summary>
+          <div class="acc-body">
+            <p>Jangan dijawab sekadar "itu kegiatan lain" — hubungkan sebagai pemanfaatan khazanah arsip:</p>
+            <div class="quote">"SIKN/JIKN tidak kami pandang hanya sebagai tempat penyimpanan atau pengunggahan data arsip. Tujuan akhirnya adalah agar khazanah arsip dapat ditemukan, diketahui, dan dimanfaatkan masyarakat. Pameran virtual merupakan salah satu bentuk pemanfaatan khazanah arsip yang telah dihimpun dan didigitalisasikan."</div>
+            <div class="tip"><b>Kenapa ini bagus:</b> menggeser pembicaraan dari kuantitas upload ke outcome pemanfaatan arsip.</div>
+          </div>
+        </details>
+
+        <details>
+          <summary>Kalau sudah &gt;200 foto di 2026, kenapa tidak terlihat di angka IKK 2025?</summary>
+          <div class="acc-body">
+            <div class="quote">"Karena angka 4,03% merupakan capaian berdasarkan periode pengukuran tahun 2025. Kegiatan pengunggahan lebih dari 200 foto tersebut merupakan perkembangan pada tahun 2026, sehingga menjadi bukti tindak lanjut dan peningkatan kinerja setelah periode pengukuran."</div>
+            <div class="tip"><b>Tegaskan:</b> jangan sampai evaluator mencampur angka tahun 2025 dengan tahun 2026.</div>
+          </div>
+        </details>
+
+        <details>
+          <summary>Bukankah 255 arsip statis sudah punya sarana bantu temu balik? <span class="badge strong">Argumen kuat</span></summary>
+          <div class="acc-body">
+            <p>Ya — ini bisa jadi pendukung argumen bahwa pekerjaan tidak dimulai dari nol.</p>
+            <div class="quote">"Dari sisi pengelolaan arsip statis, fondasi datanya sebenarnya sudah tersedia. Pada 2025 tercatat 255 berkas arsip statis telah dibuatkan sarana bantu temu balik. Tantangannya adalah bagaimana khazanah tersebut secara bertahap dapat diproses, didigitalisasi, dilengkapi informasinya, dan dimanfaatkan melalui kanal SIKN/JIKN."</div>
+          </div>
+        </details>
+      </section>
+
+      <!-- GROUP 5 -->
+      <section class="group" id="g5">
+        <div class="group-head"><span class="group-num">5</span><h2>Strategi ke Depan &amp; Penutup</h2></div>
+
+        <details>
+          <summary>Apa strategi 2026 dan selanjutnya?</summary>
+          <div class="acc-body">
+            <p><b>Inventarisasi → Verifikasi → Unggah → Manfaatkan</b></p>
+            <ol>
+              <li><b>Inventarisasi</b> — mengidentifikasi kembali khazanah arsip yang tersedia, termasuk data lama yang belum masuk sistem terbaru.</li>
+              <li><b>Verifikasi</b> — memastikan kelengkapan data dan informasi pendukung sebelum diunggah.</li>
+              <li><b>Unggah</b> — pengunggahan berkelanjutan dan terukur.</li>
+              <li><b>Manfaatkan</b> — mendorong pemanfaatan lewat JIKN, publikasi, dan pameran virtual.</li>
+            </ol>
+          </div>
+        </details>
+
+        <details>
+          <summary>Apa target perbaikannya?</summary>
+          <div class="acc-body">
+            <div class="tip"><b>Hindari</b> jawaban singkat "targetnya meningkatkan persentase" — lebih baik jelaskan dua indikator:</div>
+            <p><b>Kuantitatif:</b></p>
+            <ul><li>Jumlah arsip/foto yang diunggah</li><li>Jumlah khazanah yang tersedia</li><li>Peningkatan persentase capaian</li></ul>
+            <p><b>Kualitatif:</b></p>
+            <ul><li>Kelengkapan informasi</li><li>Keteraksesan</li><li>Pemanfaatan oleh masyarakat</li><li>Pameran/publikasi digital</li></ul>
+          </div>
+        </details>
+
+        <details>
+          <summary>Apa lesson learned-nya? <span class="badge strong">Penutup yang bagus</span></summary>
+          <div class="acc-body">
+            <div class="quote">"Pembelajaran dari pelaksanaan tahun 2025 adalah perlunya memastikan kesiapan akses, data, metadata, dan mekanisme migrasi sejak awal periode kegiatan. Dengan kesiapan tersebut, proses pengunggahan dapat dilakukan lebih cepat dan terukur. Pengalaman 2025 kemudian menjadi dasar untuk melakukan percepatan pada 2026, yang saat ini sudah ditunjukkan melalui pengunggahan lebih dari 200 foto khazanah arsip dan pelaksanaan pameran virtual."</div>
+          </div>
+        </details>
+      </section>
+
+      <div class="closing">
+        <span class="eyebrow">Catatan Strategi</span>
+        <p><b>Jangan terlalu menonjolkan "kendala sistem"</b> — cukup sebut sebagai salah satu faktor. Yang justru perlu ditonjolkan: ada baseline 4,03% → dilakukan evaluasi → dilakukan perbaikan → 2026 sudah &gt;200 foto + pameran virtual. Ini membuat ceritanya jadi <b>continuous improvement</b>, bukan sekadar pembelaan atas angka rendah.</p>
+      </div>
+
+      <footer>Dinas Kearsipan dan Perpustakaan Kota Depok — lembar rujukan internal, bukan dokumen resmi laporan.</footer>
+    </div>
+  </div>
+
+<script>
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.rail-tab'));
+  var targets = tabs.map(function(t){ return document.querySelector(t.getAttribute('href')); });
+  var obs = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      var i = targets.indexOf(e.target);
+      if(i === -1) return;
+      if(e.isIntersecting){ tabs.forEach(function(t){t.classList.remove('is-active');}); tabs[i].classList.add('is-active'); }
+    });
+  }, { rootMargin:'-40% 0px -50% 0px' });
+  targets.forEach(function(s){ if(s) obs.observe(s); });
+</script>
+</body>
+</html>
